@@ -113,11 +113,11 @@ class FuzzyBase(abc.ABC):
 class FuzzyBaseDict(FuzzyBase):
 
     def __init__(self, the_dict: dict, use_fuzzy: Callable = None, dottable: bool = True):
-        super(FuzzyBaseDict, self).__init__(the_dict, use_fuzzy=use_fuzzy, dottable=dottable)
         # in case a value is another dictionary; also make it fuzzy
         for key, val in the_dict.items():
             if isinstance(val, dict):
                 self[key] = self.__class__(val)
+        super(FuzzyBaseDict, self).__init__(the_dict, use_fuzzy=use_fuzzy, dottable=dottable)
 
     def __getitem__(self, value: Union[int, str]):
         if not isinstance(value, six.string_types):
