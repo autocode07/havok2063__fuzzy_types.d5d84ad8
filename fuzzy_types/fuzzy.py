@@ -84,11 +84,6 @@ class FuzzyBase(abc.ABC):
         if not isinstance(value, six.string_types):
             return super(FuzzyBase, self).__contains__(value)
 
-        try:
-            best = self.use_fuzzy(value, self.choices)
-        except ValueError:
-            best = None
-
         return best in self.choices
 
     def copy(self) -> AF:
