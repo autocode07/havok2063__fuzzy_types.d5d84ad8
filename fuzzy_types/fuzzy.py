@@ -127,7 +127,6 @@ class FuzzyBaseDict(FuzzyBase):
         return self._base.__getitem__(self, best)
 
     def __dir__(self) -> list:
-        members = super(FuzzyBaseDict, self).__dir__()
         if self._dottable is True:
             members.extend(self.choices)
         return members
