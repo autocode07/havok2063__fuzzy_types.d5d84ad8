@@ -127,9 +127,13 @@ class FuzzyBaseDict(FuzzyBase):
         return self._base.__getitem__(self, best)
 
     def __dir__(self) -> list:
-        members = super(FuzzyBaseDict, self).__dir__()
-        if self._dottable is True:
-            members.extend(self.choices)
+        members = object.__dir__(self)
+        if hasattr(self, '_dottable') and self._dottable is True and hasattr(self, 'choices'):
+            try:
+                members.extend(self.choices)
+            except (AttributeError, NotImplementedError):
+                # choices might not be implemented in abstract base
+                pass
         return members
 
     @property
